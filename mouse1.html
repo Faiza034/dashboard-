@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+    margin: 0px;
+    background-color: rgb(56,220, 250);
+    overflow: hidden;
+}
+</style>
+<body>
+    <div class="canvas">
+    <canvas id="canvas"></canvas>
+    </div>
+
+    <script>
+        console.log("Hello World")
+
+        var canvas=document.getElementById("canvas");
+        var c= canvas.getContext("2d");
+        var tx= window.innerWidth;
+        var ty=window.innerHeight;
+        canvas.width=tx;
+        canvas.height=ty;
+
+        var mousex=0;
+        var mousey=0;
+
+        addEventListener("mousemove",function() {
+            mousex=event.clientX;
+            mousey=event.clientY;
+        });
+
+        var grav=0.99;
+        c.lineWidth=5;
+        function randomColor() {
+  return (
+    "rgba(" +
+    Math.round(Math.random() * 250) +
+    "," +
+    Math.round(Math.random() * 250) +
+    "," +
+    Math.round(Math.random() * 250) +
+    "," +
+    Math.ceil(Math.random() * 10) / 10 +
+    ")"
+  );
+}
+
+function Ball() {
+  // Assign a random RGBA color to this ball
+  this.color = randomColor();
+
+  // Set a random radius between 14 and 34
+  this.radius = Math.random() * 20 + 14;
+
+  // Store the original radius (used to reset after hover effect)
+  this.startradius = this.radius;
+
+  // Set a random x-position, ensuring the ball stays within canvas width
+  this.x = Math.random() * (tx - this.radius * 2) + this.radius;
+
+  // Set a random y-position, ensuring the ball is inside canvas height
+  this.y = Math.random() * (ty - this.radius);
+
+  // Set a small random vertical speed (used for gravity/bounce)
+  this.dy = Math.random() * 2;
+
+  // Set a random horizontal speed between -5 and +5
+  this.dx = Math.round((Math.random() - 0.5) * 10);
+
+  // Set a small gravity-like acceleration value (between 0 and 0.2)
+  this.vel = Math.random() / 5;
+
+  // Define a method to draw the ball on the canvas
+  this.update = function() {
+    // Begin a new drawing path for this ball
+    c.beginPath();
+
+    // Draw a circle at (x, y) with this.radius, from 0 to 2π radians (full circle)
+    c.arc(this.x, this.y, this.radius, 0, 2 * Math.PI);
+
+    // Set the fill color of the circle to the ball's random color
+    c.fillStyle = this.color;
+
+    // Fill the circle with the chosen color
+    c.fill();
+
+    // Optional: Uncomment to draw a border around the ball
+    // c.stroke();
+  };
+}
+// Create an empty array to hold all Ball objects
+var bal = [];
+
+// Generate 50 Ball instances and add them to the bal array
+for (var i = 0; i < 50; i++) {
+  bal.push(new Ball()); // Create a new Ball and store it in the array
+}
+function animate() {
+  // Check if the window size has changed
+  if (tx != window.innerWidth || ty != window.innerHeight) {
+    // Update the canvas dimensions to match the new window size
+    tx = window.innerWidth;
+    ty = window.innerHeight;
+    canvas.width = tx;
+    canvas.height = ty;
+  }
+
+  // Request the browser to call animate() again for the next animation frame
+  requestAnimationFrame(animate);
+
+  // Clear the entire canvas to prepare for the new frame
+  c.clearRect(0, 0, tx, ty);
+
+  // Loop through all balls and update their position and draw them
+  for (var i = 0; i < bal.length; i++) {
+    // Draw the current ball using its update method
+    bal[i].update();
+
+    // Move the ball by adding velocity to its position
+    bal[i].y += bal[i].dy; // Move vertically
+    bal[i].x += bal[i].dx; // Move horizontally
+
+    // Bounce the ball off the bottom of the canvas (simulate gravity)
+    if (bal[i].y + bal[i].radius >= ty) {
+      bal[i].dy = -bal[i].dy * grav; // Reverse direction and apply gravity
+    } else {
+      bal[i].dy += bal[i].vel; // Apply gradual downward acceleration
+    }
+
+    // Bounce the ball off the left and right edges of the canvas
+    if (bal[i].x + bal[i].radius > tx || bal[i].x - bal[i].radius < 0) {
+      bal[i].dx = -bal[i].dx; // Reverse horizontal direction
+    }
+
+    // Check if mouse is near the ball to enlarge it
+    if (
+      mousex > bal[i].x - 20 &&
+      mousex < bal[i].x + 20 &&
+      mousey > bal[i].y - 50 &&
+      mousey < bal[i].y + 50 &&
+      bal[i].radius < 70
+    ) {
+      bal[i].radius += 5; // Enlarge the ball
+    } else {
+      // If not near the mouse, shrink the ball back to its original size
+      if (bal[i].radius > bal[i].startradius) {
+        bal[i].radius -= 5;
+      }
+    }
+  }
+}
+
+// Start the animation loop — this will keep drawing and updating all balls on the canvas continuously
+animate();
+
+// Every 400 milliseconds, perform the following function:
+setInterval(function() {
+  // Add a new Ball object to the end of the 'bal' array
+  // This introduces a fresh, randomly positioned and styled ball into the animation
+  bal.push(new Ball());
+
+  // Remove the first (oldest) Ball from the 'bal' array
+  // This keeps the number of balls constant (like 50), and prevents memory overload
+  bal.splice(0, 1);
+}, 400); // Run this code every 400 milliseconds (0.4 seconds)
+
+    </script>
+</body>
+</html>

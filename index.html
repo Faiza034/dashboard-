@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- Linking google Fonts for Dashboard Icons -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+</head>
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: sans-serif;
+    }
+
+    body {
+        min-height: 100vh;
+        background-color: #f4f4f5;
+
+    }
+
+    .container {
+        background-color: #f4f4f5;
+    }
+
+    .sidebar {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 250px;
+        height: 100vh;
+        padding: 25px 20px;
+        overflow-y: scroll;
+        overflow-x: hidden;
+        background-color: #f4f4f5;
+        transition: all 0.4s ease;
+        scrollbar-width: thin;
+    }
+
+
+    .sideheader {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        margin-top: 2px;
+
+    }
+
+    .sidebar .sideheader img {
+        width: 42px;
+        border-radius: 50%;
+    }
+
+    .sideheader h2 {
+        font-size: 4.5px;
+        font-weight: 600;
+        color: black;
+        margin-left: 23px;
+    }
+
+    .sidebarlinks h5 {
+        color: black;
+        font-weight: 500;
+        margin: 10px 0;
+        white-space: nowrap;
+    }
+
+    .sidebarlinks li a {
+        display: flex;
+        align-items: center;
+        gap: 0 20px;
+        color: black;
+        font-weight: 500;
+        padding-left: 15px 20px;
+        white-space: wrap;
+        text-decoration: none;
+    }
+
+    .sidebarlinks {
+        list-style: none;
+        margin-top: 20px;
+
+
+    }
+
+    .sidebar ul li {
+        margin: 10px 0;
+    }
+
+    .nav-items a {
+        display: block;
+        width: auto;
+        height: 48px;
+        cursor: pointer;
+        opacity: 2;
+    }
+
+    .nav-items span:hover {
+        background-color: orange;
+        color: white;
+        text-decoration: none;
+    }
+
+    .nav-items a:hover {
+        background-color: white;
+        text-decoration: none;
+        border-radius: 8px;
+    }
+
+
+    .divideline {
+        margin-top: 10px;
+        border-bottom: 1px solid #dee2e6;
+    }
+
+    .material-symbols-outlined {
+        background-color: rgba(255, 254, 254, 0.8);
+        height: 35px;
+        width: 40px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+    }
+
+    .hide-sidebar {
+        display: block;
+        height: 438px;
+        overflow-y: scroll;
+        overflow-anchor: none;
+        align-items: center;
+        touch-action: auto;
+        width: 235px;
+    }
+
+    .footer-sidebar {
+        display: flex;
+        height: 210px;
+        width: 212px;
+        flex-direction: column;
+        padding-top: 10px;
+        overflow: visible;
+    }
+
+    .help-box {
+        display: flex;
+        flex-direction: column;
+        height: 170px;
+        max-width: 210px;
+        border-radius: 15px;
+        background-image: url("white-curved.jpg");
+        justify-content: center;
+        margin-top: 10px;
+
+    }
+
+    .help-icon {
+        background-color: white;
+        height: 40px;
+        width: 40px;
+        border-radius: 10px;
+        margin-top: 10px;
+        margin-left: 10px;
+    }
+
+    .help-icon img {
+        border-radius: 50%;
+        height: 45px;
+        width: 40px;
+    }
+
+    .help-text {
+        display: block;
+        margin-top: 10px;
+        margin-left: 10px;
+        width: 180px;
+        line-height: 1.5;
+    }
+
+    .help-title,
+    .help-subtitle {
+        font-weight: 500;
+        color: white;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .doc-btn {
+        width: 190px;
+        background-color: white;
+        font-weight: 600;
+        height: 35px;
+        border: none;
+        border-radius: 10px;
+        margin-bottom: 10px;
+
+    }
+
+    .pro-btn {
+        width: 210px;
+        background-color: orange;
+        color: white;
+        font-weight: 600;
+        height: 40px;
+        border: none;
+        border-radius: 8px;
+        margin-top: 10px;
+        margin-right: 10px;
+
+    }
+
+    .heading span {
+        color: rgb(120, 120, 120)
+    }
+
+    .scrollbar-wrapper {
+        position: relative;
+        flex-grow: 1;
+        width: 230px;
+        height: 100%;
+    }
+
+    .main-dashboard {
+        display: block;
+        height: 665px;
+        width: 1063px;
+        margin-left: 250px;
+    }
+
+    .header {
+        display: flex;
+        align-items: center;
+        padding: 16px 32px;
+
+    }
+
+
+    .right {
+        display: flex;
+        width: 1015px;
+        height: 58px;
+        justify-content: right;
+        gap: 20px;
+        align-items: center;
+
+
+    }
+
+
+    .inner-dashboard {
+        display: flex;
+        height: 40px;
+        width: 950px;
+        align-items: center;
+        gap: 20px;
+        justify-content: right;
+
+    }
+
+    .search-box input {
+        height: 40px;
+        padding: 8px 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        outline: none;
+
+    }
+
+    .builder {
+        width: 150px;
+        height: 35px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding: 8px 14px;
+        border: 1px solid #ff6a00;
+        background: none;
+        color: #ff6a00;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+
+    }
+
+    .signin {
+        font-size: 14px;
+        color: #555;
+        cursor: pointer;
+        border: none;
+        width: 150px;
+        height: 35px;
+        font-weight: 600;
+    }
+
+    .hamburger {
+        font-size: 22px;
+        cursor: pointer;
+        padding-left: 6px;
+    }
+
+    .left {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .breadcrumbs {
+        font-size: 14px;
+        color: #888;
+        width: 198px;
+    }
+
+    .breadcrumbs a {
+        text-decoration: none;
+        color: #888;
+    }
+
+    .page-title {
+        font-weight: bold;
+        font-size: 18px;
+        margin-top: 4px;
+    }
+
+    .container1 {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding-left: 32px;
+    }
+
+    .row1,
+    .row2 {
+      display: flex;
+      gap: 20px;
+    }
+
+    /* CARD STYLES */
+    .card1 {
+      background-color: orange;
+      width: 235px;
+      height: 149px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .inner-card {
+      width: 90%;
+      height: 90%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .left-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .profile-pic {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      background-color: white;
+      border: 2px solid white;
+    }
+
+    .profile-pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .user-info {
+      text-align: center;
+    }
+
+    .user-info h3 {
+      margin: 0;
+      font-size: 18px;
+      color: white;
+    }
+
+    .user-info .text {
+      margin: 0;
+      font-size: 14px;
+      color: white;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-weight: 600;
+    }
+
+    .right-card {
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+    }
+</style>
+
+<body class="container">
+    <div class="scrollbar-wrapper">
+        <aside class="sidebar">
+            <div class="sideheader">
+                <img src="logo1.png" alt="logo">
+                <h4>Soft UI Dashboard 3 </h4>
+            </div>
+            <div class="divideline"> </div>
+            <div class="hide-sidebar">
+                <ul class="sidebarlinks">
+                    <li>
+                        <div class="nav-items">
+                            <a href="https://demos.creative-tim.com/soft-ui-dashboard/pages/dashboard.html"
+                                target="_blank">
+                                <span class="material-symbols-outlined">
+                                    storefront </span>
+                                <h5>Dashboard </h5>
+                            </a>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="nav-items">
+                            <a href="#">
+                                <span class="material-symbols-outlined">
+                                    table_chart</span>
+                                <h5> Tables</h5>
+                            </a>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="nav-items">
+                            <a href="#">
+                                <span class="material-symbols-outlined">
+                                    credit_card</span>
+                                <h5>Billing </h5>
+                            </a>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="nav-items">
+                            <a href="#">
+                                <span class="material-symbols-outlined">
+                                    deployed_code</span>
+                                <h5> Virtual reality </h5>
+                            </a>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="nav-items">
+                            <a href="#">
+                                <span class="material-symbols-outlined">
+                                    construction</span>
+                                <h5> RTL </h5>
+                            </a>
+                        </div>
+                    </li>
+                    <h5 class="heading">
+                        <span> <b>ACCOUNT PAGES</b> </span>
+                    </h5>
+
+                    <li>
+                        <div class="nav-items">
+                            <a href="#">
+                                <span class="material-symbols-outlined">
+                                    engineering</span>
+                                <h5> Profile </h5>
+                            </a>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="nav-items">
+                            <a href="#">
+                                <span class="material-symbols-outlined">
+                                    switch_account</span>
+                                <h5> Sign in</h5>
+                            </a>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="nav-items">
+                            <a href="#">
+                                <span class="material-symbols-outlined">
+                                    rocket_launch</span>
+                                <h5> Sign Up</h5>
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="footer-sidebar">
+                <div class="help-box">
+                    <div class="help-icon">
+                        <img src="dia.png" alt="Help Icon" />
+                    </div>
+                    <div class="help-text">
+                        <p class="help-title">Need help?</p>
+                        <p class="help-subtitle">Please check our docs</p>
+                        <button class="doc-btn">Documentation</button>
+                    </div>
+                </div>
+
+                <button class="pro-btn">Upgrade to pro</button>
+            </div>
+        </aside>
+    </div>
+    <main class="main-dashboard">
+        <div class="header">
+            <div class="left">
+                <div class="breadcrumbs">
+                    Pages / <a href="#">Dashboard</a>
+                </div>
+                <div class="page-title">Dashboard</div>
+            </div>
+            <div class="right">
+                <div class="inner-dashboard">
+                    <div class="search-box">
+                        <input type="search" id="text" placeholder="Type text....." required />
+                    </div>
+                    <button class="builder"> Online Builder</button>
+                    <button class="signin"> Sign in</button>
+                    <div class="hamburger">&#9776;</div>
+                </div>
+            </div>
+        </div>
+        <div class="container1">
+            <div class="row1">
+                <div class="card1">
+                    <div class="inner-card">
+                        <div class="left-section">
+                            <div class="profile-pic">
+                                <img src="profile pic.png" alt="Profile" />
+                            </div>
+                            <div class="user-info">
+                                <h3>1600</h3>
+                                <p class="text">Active Users</p>
+                            </div>
+                        </div>
+                        <div class="right-card">
+                            <h4>+55%</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card1" style="background-color: black;">
+                    <div class="inner-card">
+                        <div class="left-section">
+                            <div class="profile-pic">
+                                <img src="click.png" alt="Profile" />
+                            </div>
+                            <div class="user-info">
+                                <h3>357</h3>
+                                <p class="text">Click Events</p>
+                            </div>
+                        </div>
+                        <div class="right-card">
+                            <h4>+124%</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row2">
+                <div class="card1" style="background-color: black;">
+                    <div class="inner-card">
+                        <div class="left-section">
+                            <div class="profile-pic">
+                                <img src="cart (2).png" alt="Profile" />
+                            </div>
+                            <div class="user-info">
+                                <h3>2300</h3>
+                                <p class="text">Purchases</p>
+                            </div>
+                        </div>
+                        <div class="right-card">
+                            <h4>+15%</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card1" style="background-color: black;">
+                    <div class="inner-card">
+                        <div class="left-section">
+                            <div class="profile-pic">
+                                <img src="likes.png" alt="Profile" />
+                            </div>
+                            <div class="user-info">
+                                <h3>940</h3>
+                                <p class="text">Likes</p>
+                            </div>
+                        </div>
+                        <div class="right-card">
+                            <h4>+90%</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+    </main>
+</body>
+
+</html>
